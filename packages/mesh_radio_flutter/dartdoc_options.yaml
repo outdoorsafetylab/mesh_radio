@@ -1,0 +1,5 @@
+# The test support library (lib/testing.dart) is not part of the API the
+# app builds with: left out of the API documentation.
+dartdoc:
+  exclude:
+    - testing

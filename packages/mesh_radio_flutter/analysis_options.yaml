@@ -1,0 +1,9 @@
+include: package:lints/recommended.yaml
+
+# The generated code (see README.md) is not linted; lib/src/convert/ is
+# hand-written and is.
+analyzer:
+  exclude:
+    - lib/src/google/**
+    - lib/src/meshtastic/**
+    - lib/src/nanopb.*

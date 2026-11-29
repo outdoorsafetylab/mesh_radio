@@ -1,0 +1,4 @@
+# Not part of the published package.
+doc/
+pubspec.lock
+pubspec_overrides.yaml

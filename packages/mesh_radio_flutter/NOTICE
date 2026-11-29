@@ -1,0 +1,28 @@
+mesh_radio_flutter 0.1.0: third-party files, their sources and licences.
+
+protobufs/ (all files but nanopb.proto)
+  Source: https://github.com/meshtastic/protobufs @ 9370b7a0e9cb7a7cf7e6357626c1f29811c90c67
+  Changed: none (files outside protobufs/ of the source not included)
+  License: GPL-3.0 (protobufs/LICENSE)
+
+protobufs/nanopb.proto
+  Source: https://github.com/meshtastic/protobufs @ 9370b7a0e9cb7a7cf7e6357626c1f29811c90c67
+  Origin: https://github.com/nanopb/nanopb generator/proto/nanopb.proto, identical at nanopb-0.4.6 and nanopb-0.4.7
+  Altered (in the source above): whitespace and indentation; a go_package option added
+  License: zlib (LICENSES/nanopb-LICENSE.txt, nanopb-0.4.7)
+
+lib/src/ generated files, in every directory but convert/, testing/ and google/
+  Generated from: protobufs/ (all files but nanopb.proto) by tool/generate.sh
+  License: GPL-3.0 (protobufs/LICENSE)
+
+lib/src/nanopb.pb.dart, lib/src/nanopb.pbenum.dart, lib/src/nanopb.pbjson.dart
+  Generated from: protobufs/nanopb.proto by tool/generate.sh
+  License: zlib (LICENSES/nanopb-LICENSE.txt)
+
+lib/src/google/protobuf/
+  Generated from: google/protobuf/descriptor.proto, https://github.com/protocolbuffers/protobuf @ v36.2 (2c74169b34066ceb8ddb6b882fcb3fb32d737a55), by tool/generate.sh
+  License: BSD-3-Clause (LICENSES/protobuf-LICENSE.txt)
+
+Generator: protoc 36.2 (libprotoc); protoc-gen-dart from protoc_plugin 25.1.0, https://github.com/google/protobuf.dart @ protoc_plugin-v25.1.0
+
+All other files: GPL-3.0 (LICENSE), Outdoor Safety Lab.

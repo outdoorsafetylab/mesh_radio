@@ -1,0 +1,24 @@
+name: mesh_radio_flutter
+description: >-
+  Implementation of mesh_radio_api for the Dija app: code generated from a
+  mesh radio's public protocol definitions, and the conversions to and from
+  the interface's types.
+version: 0.1.0
+homepage: https://oslab.tw/
+repository: https://github.com/outdoorsafetylab/mesh_radio
+issue_tracker: https://github.com/outdoorsafetylab/mesh_radio/issues
+
+environment:
+  sdk: ^3.13.2
+
+dependencies:
+  fixnum: ^1.1.1
+  # The interface it implements. In this repository development uses the
+  # copy next door (pubspec_overrides.yaml); a release depends on the
+  # published version. The dependency only ever points this way.
+  mesh_radio_api: ^0.1.0
+  protobuf: ^6.1.0
+
+dev_dependencies:
+  lints: ^6.0.0
+  test: ^1.29.0
