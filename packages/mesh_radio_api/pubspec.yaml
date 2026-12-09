@@ -2,7 +2,7 @@ name: mesh_radio_api
 description: >-
   The interface the Dija app uses to talk to a mesh radio: events, settings,
   writes and sends in the app's own types, with no protocol code of its own.
-version: 0.1.0
+version: 0.2.0
 homepage: https://oslab.tw/
 repository: https://github.com/outdoorsafetylab/mesh_radio
 issue_tracker: https://github.com/outdoorsafetylab/mesh_radio/issues

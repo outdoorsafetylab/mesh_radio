@@ -110,6 +110,12 @@ final class DownloadDone extends RadioEvent {
   final int id;
 }
 
+/// The end of a node-records-only read ([RadioProtocol.nodeRecordsRequest]):
+/// the records before it were the radio's node records, its own first.
+final class NodeRecordsDone extends RadioEvent {
+  const NodeRecordsDone();
+}
+
 /// The radio said it restarted.
 final class RadioRebooted extends RadioEvent {
   const RadioRebooted();

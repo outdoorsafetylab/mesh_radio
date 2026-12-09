@@ -409,3 +409,20 @@ extension on ReadSections {
 /// [AnnounceAgain] as it goes to the radio: not an admin message, a
 /// message straight to the radio on the link.
 ToRadio announceAgainMessage() => ToRadio(heartbeat: Heartbeat(nonce: 1));
+
+/// The download id the radio reserves for its node records only, its own
+/// first, with no settings: [nodeRecordsRequestMessage], ended by
+/// [NodeRecordsDone].
+const nodeRecordsOnlyId = 69421;
+
+/// Download ids the radio reads as a request of its own rather than a
+/// settings read: [nodeRecordsOnlyId], and one for everything but the node
+/// records.
+const reservedDownloadIds = {69420, nodeRecordsOnlyId};
+
+/// A download of the node records only ([nodeRecordsOnlyId]).
+ToRadio nodeRecordsRequestMessage() => ToRadio(wantConfigId: nodeRecordsOnlyId);
+
+/// An empty heartbeat: the radio answers with a queue record that decoding
+/// gives no event for. Not [announceAgainMessage]'s, whose value makes it transmit.
+ToRadio keepaliveMessage() => ToRadio(heartbeat: Heartbeat());

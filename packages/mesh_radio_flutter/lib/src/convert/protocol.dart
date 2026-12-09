@@ -54,11 +54,24 @@ class MeshRadioProtocol implements RadioProtocol {
   ChannelSlot unsetSlot(int index) => wire.Channel(index: index).toDija();
 
   @override
-  List<int> downloadRequest(int id) =>
-      ToRadio(wantConfigId: id).writeToBuffer();
+  List<int> downloadRequest(int id) {
+    if (isReservedDownloadId(id)) {
+      throw ArgumentError.value(id, 'id', 'reserved by the radio');
+    }
+    return ToRadio(wantConfigId: id).writeToBuffer();
+  }
+
+  @override
+  bool isReservedDownloadId(int id) => reservedDownloadIds.contains(id);
 
   @override
   List<int> announceAgain() => announceAgainMessage().writeToBuffer();
+
+  @override
+  List<int> nodeRecordsRequest() => nodeRecordsRequestMessage().writeToBuffer();
+
+  @override
+  List<int> keepalive() => keepaliveMessage().writeToBuffer();
 
   @override
   OutgoingPacket packet(SendRequest request, SendOptions options) =>

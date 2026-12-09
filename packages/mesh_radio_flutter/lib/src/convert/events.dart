@@ -41,7 +41,10 @@ RadioEvent? radioEventOf(FromRadio m) => switch (m.whichPayloadVariant()) {
   FromRadio_PayloadVariant.channel => ChannelRead(m.channel.toDija()),
   FromRadio_PayloadVariant.config => _configEvent(m.config),
   FromRadio_PayloadVariant.moduleConfig => _moduleEvent(m.moduleConfig),
-  FromRadio_PayloadVariant.configCompleteId => DownloadDone(m.configCompleteId),
+  FromRadio_PayloadVariant.configCompleteId =>
+    m.configCompleteId == nodeRecordsOnlyId
+        ? const NodeRecordsDone()
+        : DownloadDone(m.configCompleteId),
   FromRadio_PayloadVariant.packet => packetEventOf(m.packet),
   FromRadio_PayloadVariant.rebooted => const RadioRebooted(),
   _ => null,

@@ -77,12 +77,38 @@ abstract interface class RadioProtocol {
   ChannelSlot unsetSlot(int index);
 
   /// The message asking the radio for everything it holds (a settings
-  /// read), ended by [DownloadDone] with [id].
+  /// read), ended by [DownloadDone] with [id]. [id] must not be one the
+  /// radio gives another meaning ([isReservedDownloadId]); throws
+  /// [ArgumentError] for one.
   List<int> downloadRequest(int id);
+
+  /// Whether the radio gives [id] a meaning of its own as a settings read's
+  /// id, so that [downloadRequest] cannot use it: a caller drawing ids at
+  /// random draws again.
+  bool isReservedDownloadId(int id);
 
   /// The message asking the radio to introduce itself again
   /// ([AnnounceAgain]): not a settings write, so not a packet either.
   List<int> announceAgain();
+
+  /// The message asking the radio for its node records only, its own
+  /// first, without its settings: every node record it holds now, as in a
+  /// settings read, including a fix its GPS took after the last read while
+  /// no channel shares position. Ended by
+  /// [NodeRecordsDone]. Nothing is sent over the air and the link stays as
+  /// it is. Read until nothing is left, as for [downloadRequest].
+  ///
+  /// Seen on the radio firmware versions Dija supports, not promised: over
+  /// Bluetooth the radio drops a write that repeats the one before it byte
+  /// for byte, without an answer. Two of these in a row must have another
+  /// write between them, such as [keepalive].
+  List<int> nodeRecordsRequest();
+
+  /// A message asking nothing of the radio: its only answer is a record
+  /// [decode] gives no event for. Makes the next write differ from the one
+  /// before it (see [nodeRecordsRequest]). Not [announceAgain], which makes
+  /// the radio transmit.
+  List<int> keepalive();
 
   /// [request] as a packet with [options]' choices; its urgency is the
   /// link's queue's, not the packet's. Its id is [SendOptions.packetId],
