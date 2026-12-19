@@ -41,6 +41,10 @@ class MeshRadioProtocol implements RadioProtocol {
       bandFrequencyDiffs(got, want);
 
   @override
+  BandSettings bandAfter(ProfileBand write, BandSettings? read) =>
+      bandAfterOf(write, read);
+
+  @override
   RadioSettings readSettings(SettingsRecords read) => readSettingsOf(read);
 
   @override

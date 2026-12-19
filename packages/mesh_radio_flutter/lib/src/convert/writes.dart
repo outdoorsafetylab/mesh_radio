@@ -143,6 +143,30 @@ List<String> frequencyDiffsOf(Config_LoRaConfig got, Config_LoRaConfig want) =>
       ],
     ];
 
+/// The region's field number in the radio's band settings (`region = 7`
+/// in config.proto).
+const _loraRegionField = 7;
+
+/// The region the radio calls [name] (`TW`, `JP`, ...). Throws
+/// [ArgumentError] for a name it has none of, and for `UNSET`, which is
+/// no region to move a band to. It goes by the generated enum names: a
+/// build that leaves them out (`protobuf.omit_enum_names`) has none, and
+/// every name is refused there, the empty one first.
+Config_LoRaConfig_RegionCode regionCodeNamed(String name) {
+  if (name.isEmpty) {
+    throw ArgumentError.value(name, 'regionName', 'no region name');
+  }
+  for (final r in Config_LoRaConfig_RegionCode.values) {
+    if (r.name == name && r != Config_LoRaConfig_RegionCode.UNSET) return r;
+  }
+  throw ArgumentError.value(name, 'regionName', 'no such region');
+}
+
+/// What [w] leaves on a radio whose band [read] holds, as Dija's settings
+/// with this implementation's record.
+BandSettings bandAfterOf(ProfileBand w, BandSettings? read) =>
+    w.toWire(read == null ? null : _bandOf(read)).toDija();
+
 /// [frequencyDiffsOf] on Dija's band settings, each read by this
 /// implementation.
 List<String> bandFrequencyDiffs(BandSettings got, BandSettings want) =>
@@ -296,6 +320,14 @@ extension ProfileBandToWire on ProfileBand {
     final l = profile.wireBand.deepCopy();
     if (uploadConsent case final on?) l.configOkToMqtt = on;
     if (hops case final h?) l.hopLimit = h;
+    if (regionName case final name?) {
+      l.region = regionCodeNamed(name);
+      // A region this protocol version does not know rides along unread;
+      // left in, a receiver that knows it would take it over the one set.
+      // By number: a build may leave the field names out.
+      l.unknownFields.clearField(_loraRegionField);
+    }
+    if (txPower case final p?) l.txPower = p;
     if (read != null) {
       for (final k in keep) {
         switch (k) {

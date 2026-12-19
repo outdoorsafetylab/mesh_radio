@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.3.0
+
+- `ProfileBand.regionName` and `ProfileBand.txPower`: a community profile's
+  band put on another region, with the transmit power given (the region's
+  limit, what the radio keeps).
+- `BandSettings.txPower`: the transmit power the radio holds.
+- `RadioProtocol.bandAfter`: the band settings a `ProfileBand` write
+  leaves, for comparing a read with afterwards.
+- Breaking for other implementations of `RadioProtocol`: `bandAfter` must
+  be added.
+
 ## 0.2.0
 
 - `RadioProtocol.nodeRecordsRequest`: ask the radio for its node records

@@ -209,6 +209,7 @@ class BandSettings {
     required this.frequencySlot,
     required this.hops,
     required this.uploadConsent,
+    this.txPower,
     this.base,
   });
 
@@ -237,6 +238,11 @@ class BandSettings {
   /// The radio's own consent to having what it sends uploaded by gateways
   /// (its position broadcasts): the user's「同意上傳網路」.
   final bool uploadConsent;
+
+  /// The transmit power the radio holds, in dBm, as it keeps it: a radio
+  /// lowers what it is given to its region's limit and keeps that. Null
+  /// for settings not read by an implementation.
+  final int? txPower;
 
   /// The implementation's record of what was read, which it compares
   /// frequencies on (`RadioProtocol.frequencyDiffs`); null for settings

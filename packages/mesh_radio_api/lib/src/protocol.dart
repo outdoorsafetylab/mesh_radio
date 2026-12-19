@@ -57,6 +57,13 @@ abstract interface class RadioProtocol {
   /// Both must have been read by this implementation ([BandSettings.base]).
   List<String> frequencyDiffs(BandSettings got, BandSettings want);
 
+  /// The band settings [write] leaves on a radio whose band settings
+  /// [read] holds (null: not read, so no [ProfileBand.keep] preference
+  /// carried over), with the implementation's record: what a read after
+  /// the write is compared with ([frequencyDiffs]). Throws [ArgumentError]
+  /// as building [write] does.
+  BandSettings bandAfter(ProfileBand write, BandSettings? read);
+
   /// The settings [read] holds, in Dija's own types: each part null when
   /// its section was not read. Throws [ArgumentError] on a record this
   /// implementation did not make.

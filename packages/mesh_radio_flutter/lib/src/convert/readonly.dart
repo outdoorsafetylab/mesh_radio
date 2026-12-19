@@ -155,6 +155,7 @@ extension BandSettingsOf on Config_LoRaConfig {
     frequencySlot: channelNum,
     hops: hopLimit,
     uploadConsent: configOkToMqtt,
+    txPower: txPower,
     base: this,
   );
 }

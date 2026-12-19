@@ -162,20 +162,34 @@ enum KeptPreference {
 
 /// The band settings replaced by a community profile's: the profile's,
 /// with [hops] and [uploadConsent] when given (Dija's, for the situation
-/// and the user's switch), and the radio's own value of each [keep]
-/// preference.
+/// and the user's switch), moved to [regionName] with [txPower] when
+/// given, and the radio's own value of each [keep] preference.
 final class ProfileBand extends SettingsWrite {
   const ProfileBand(
     this.profile, {
     this.keep = const {},
     this.hops,
     this.uploadConsent,
+    this.regionName,
+    this.txPower,
   });
 
   final BandProfile profile;
   final Set<KeptPreference> keep;
   final int? hops;
   final bool? uploadConsent;
+
+  /// The region to put the profile's band on instead of its own, as the
+  /// radio names regions ([BandSettings.regionName]); everything else of
+  /// the band stays the profile's. Building the write throws
+  /// [ArgumentError] for a name the implementation does not know, or for
+  /// none set ([RadioRegion.unset]).
+  final String? regionName;
+
+  /// The transmit power, in dBm, instead of the profile's: the region's
+  /// limit, which is what the radio keeps, so writing the same band again
+  /// changes nothing.
+  final int? txPower;
 }
 
 /// A command to Dija's own radio.
